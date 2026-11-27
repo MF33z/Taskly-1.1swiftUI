@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Taskly — une façon simple et élégante d'organiser ses tâches et son quotidien.">
+  <title>Taskly — Organise ton quotidien</title>
+  <style>
+    :root{--black:#101010;--white:#fff;--soft:#f4f4f4;--gray:#777;--line:#e7e7e7}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--black);background:var(--white);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    header{height:82px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:#fff}
+    nav{display:flex;align-items:center;justify-content:space-between;width:100%}
+    .brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:850;letter-spacing:-1px}
+    .mark{width:36px;height:36px;border-radius:11px;background:#111;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800}
+    .links{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:600}
+    .links a:not(.nav-cta){color:#555}.links a:hover{color:#000}
+    .nav-cta,.button{background:#111;color:#fff;padding:12px 19px;border-radius:999px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;transition:.2s}
+    .nav-cta:hover,.button:hover{background:#383838;transform:translateY(-2px)}
+    .hero{padding:105px 0 90px;text-align:center;overflow:hidden}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#555}
+    .dot{width:7px;height:7px;background:#111;border-radius:50%}
+    h1{font-size:clamp(48px,8vw,88px);line-height:.99;letter-spacing:-5px;margin:27px auto 22px;max-width:900px;font-weight:850}
+    h1 span{color:#888}
+    .hero p{max-width:590px;margin:0 auto 30px;color:#666;font-size:18px}
+    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .button.secondary{background:#fff;color:#111;border:1px solid #dcdcdc}
+    .preview-area{background:#f6f6f6;padding:55px 20px 70px}
+    .app-window{max-width:850px;margin:auto;background:#fff;border:1px solid #e6e6e6;border-radius:22px;box-shadow:0 25px 70px #0000000d;overflow:hidden}
+    .window-top{height:48px;border-bottom:1px solid #eee;display:flex;align-items:center;padding:0 18px;gap:7px}
+    .window-top i{width:9px;height:9px;background:#ddd;border-radius:50%}
+    .mock{padding:32px;display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}
+    .mock-kicker{font-size:11px;letter-spacing:1.5px;font-weight:800;color:#888}
+    .mock h2{font-size:32px;line-height:1.1;letter-spacing:-1.5px;margin:9px 0 12px}
+    .mock p{color:#777;font-size:14px}
+    .progress-card{background:#111;color:#fff;border-radius:17px;padding:20px;margin-top:22px}
+    .progress-card small{color:#bbb}.progress-card strong{display:block;font-size:30px;margin:4px 0 12px}
+    .bar{height:6px;border-radius:9px;background:#444;overflow:hidden}.bar span{display:block;width:65%;height:100%;background:#fff;border-radius:9px}
+    .task-list{border:1px solid #eee;border-radius:16px;padding:18px}
+    .task-list h3{font-size:15px;margin-bottom:12px}
+    .task{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #f0f0f0;font-size:13px;font-weight:600}
+    .check{width:19px;height:19px;border:1.5px solid #aaa;border-radius:6px;display:grid;place-items:center;font-size:12px}
+    .task.done{color:#999;text-decoration:line-through}.task.done .check{background:#111;color:#fff;border-color:#111}
+    section.content{padding:100px 0}
+    .section-head{text-align:center;max-width:620px;margin:0 auto 45px}
+    .section-head h2{font-size:clamp(34px,5vw,52px);letter-spacing:-2.5px;line-height:1.1;margin-bottom:14px}
+    .section-head p{color:#777;font-size:16px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{border:1px solid var(--line);border-radius:18px;padding:27px;min-height:205px}
+    .feature-icon{width:42px;height:42px;background:#111;color:#fff;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:23px}
+    .feature h3{font-size:18px;margin-bottom:8px}.feature p{font-size:14px;color:#777}
+    .about{background:#f6f6f6}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .about h2{font-size:clamp(36px,5vw,54px);line-height:1.05;letter-spacing:-2.5px;margin:15px 0}
+    .about p{color:#666;max-width:470px}
+    .quote{background:#111;color:#fff;border-radius:22px;padding:35px;font-size:23px;line-height:1.35;font-weight:700;letter-spacing:-.5px}
+    .quote span{display:block;color:#aaa;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-top:22px}
+    .cta{text-align:center;padding:100px 0}
+    .cta h2{font-size:clamp(38px,6vw,62px);letter-spacing:-3px;line-height:1.05;margin-bottom:17px}
+    .cta p{color:#777;margin-bottom:26px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#888;font-size:13px}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .footer-brand{color:#111;font-weight:850;font-size:18px}
+    @media(max-width:720px){.links{gap:14px}.links a:not(.nav-cta){display:none}.hero{padding:78px 0 65px}h1{letter-spacing:-3px}.mock{grid-template-columns:1fr;padding:22px}.features{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr;gap:30px}section.content{padding:75px 0}.footer-row{flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><nav aria-label="Navigation principale">
+      <a class="brand" href="#accueil"><span class="mark">✓</span>Taskly</a>
+      <div class="links"><a href="#fonctionnalites">Fonctionnalités</a><a href="#apropos">À propos</a><a class="nav-cta" href="#decouvrir">Découvrir Taskly</a></div>
+    </nav></div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap">
+        <div class="eyebrow"><span class="dot"></span> Simplement organisé</div>
+        <h1>Moins de désordre.<br><span>Plus de possibilités.</span></h1>
+        <p>Taskly t'aide à organiser tes tâches, suivre tes progrès et garder l'esprit libre. Ton quotidien, en plus simple.</p>
+        <div class="hero-actions"><a class="button" href="#fonctionnalites">Découvrir l'application <span aria-hidden="true">&nbsp;↗</span></a><a class="button secondary" href="#apropos">En savoir plus</a></div>
+      </div>
+    </section>
+
+    <section class="preview-area" aria-label="Aperçu de l'application Taskly">
+      <div class="app-window">
+        <div class="window-top"><i></i><i></i><i></i></div>
+        <div class="mock">
+          <div>
+            <div class="mock-kicker">TON ESPACE</div>
+            <h2>Une journée<br>bien organisée.</h2>
+            <p>Chaque tâche accomplie te rapproche de tes objectifs.</p>
+            <div class="progress-card"><small>Progression du jour</small><strong>3 sur 5</strong><div class="bar"><span></span></div></div>
+          </div>
+          <div class="task-list"><h3>Mes tâches</h3>
+            <div class="task done"><span class="check">✓</span>Préparer ma journée</div>
+            <div class="task done"><span class="check">✓</span>Terminer mes devoirs</div>
+            <div class="task"><span class="check"></span>Ranger ma chambre</div>
+            <div class="task"><span class="check"></span>Lire quelques pages</div>
+            <div class="task"><span class="check"></span>Préparer demain</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="fonctionnalites">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow"><span class="dot"></span> L'essentiel, au même endroit</div><h2>Tout ce qu'il faut.<br>Rien de superflu.</h2><p>Une expérience pensée pour rendre l'organisation plus claire et plus agréable.</p></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">✓</div><h3>Gère tes tâches</h3><p>Ajoute tes tâches, coche celles qui sont terminées et garde une vue claire sur ce qu'il te reste à faire.</p></article>
+          <article class="feature"><div class="feature-icon">▤</div><h3>Visualise tes progrès</h3><p>Suis ton avancement et prends conscience de tout ce que tu accomplis au fil de la journée.</p></article>
+          <article class="feature"><div class="feature-icon">◐</div><h3>Un style qui va à l'essentiel</h3><p>Une identité noir et blanc, lisible et élégante, pour se concentrer sur ce qui compte.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content about" id="apropos">
+      <div class="wrap about-grid">
+        <div><div class="eyebrow"><span class="dot"></span> À propos de Taskly</div><h2>Fais de la place<br>à tes idées.</h2><p>Taskly est un projet d'application d'organisation personnelle. Son objectif : proposer un espace simple pour noter ses tâches, avancer à son rythme et mieux structurer ses journées.</p></div>
+        <div class="quote">« Une petite tâche accomplie vaut mieux qu'une grande intention oubliée. »<span>L'esprit Taskly</span></div>
+      </div>
+    </section>
+
+    <section class="cta" id="decouvrir"><div class="wrap"><h2>Prêt à passer<br>à l'action ?</h2><p>Découvre Taskly et organise ton quotidien, une tâche à la fois.</p><a class="button" href="#accueil">Retour en haut ↑</a></div></section>
+  </main>
+
+  <footer><div class="wrap footer-row"><div class="footer-brand">✓ Taskly</div><div>© 2026 Taskly — Projet personnel.</div><div>Clair. Simple. Efficace.</div></div></footer>
+</body>
+</html>
